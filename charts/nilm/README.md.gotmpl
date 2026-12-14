@@ -1,4 +1,4 @@
-# NILM Service
+# ForeSightNEXT nilm
 
 {{ template "chart.deprecationWarning" . }}
 
@@ -6,13 +6,17 @@
 
 ## Install
 
-```console
-helm install my-release foresight-next-ai-charts/nilm
+Build the image from [foresight-next-ai-services](https://github.com/connected-intelligent-systems/foresight-next-ai-services)
+with `./build-images.sh`. Load it into your cluster nodes or use `--registry`
+and pass the generated values. From the charts repository root run
+
+```sh
+helm upgrade --install nilm ./charts/nilm \
+  -f ../foresight-next-ai-services/.generated/nilm.yaml \
+  --set appliance=kettle --set household=5
 ```
 
-{{ template "chart.homepageLine" . }}
-
-{{ template "chart.maintainersSection" . }}
+An image digest takes precedence over the tag. See the [MIT license](LICENSE).
 
 {{ template "chart.sourcesSection" . }}
 

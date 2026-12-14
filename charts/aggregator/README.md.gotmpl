@@ -1,0 +1,23 @@
+# ForeSightNEXT aggregator
+
+{{ template "chart.deprecationWarning" . }}
+
+{{ template "chart.badgesSection" . }}
+
+## Install
+
+Build the image from [foresight-next-ai-tools](https://github.com/connected-intelligent-systems/foresight-next-ai-tools)
+with `./build-images.sh`. Load it into your cluster nodes or use `--registry`
+and pass the generated values. From the charts repository root run
+
+```sh
+helm upgrade --install aggregator ./charts/aggregator \
+  -f ../foresight-next-ai-tools/.generated/aggregator.yaml \
+  --set kafka.broker_address=kafka:9092
+```
+
+An image digest takes precedence over the tag. See the [MIT license](LICENSE).
+
+{{ template "chart.sourcesSection" . }}
+
+{{ template "chart.valuesSection" . }}

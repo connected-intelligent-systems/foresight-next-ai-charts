@@ -1,12 +1,23 @@
-# Load Forecasting Service
+# ForeSightNEXT load-forecasting
 
-![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v0.1.0](https://img.shields.io/badge/AppVersion-v0.1.0-informational?style=flat-square)
+![Version: 0.2.0](https://img.shields.io/badge/Version-0.2.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.3.0](https://img.shields.io/badge/AppVersion-0.3.0-informational?style=flat-square)
 
 ## Install
 
-```console
-helm install my-release foresight-next-ai-charts/load-forecasting
+Build the image from [foresight-next-ai-services](https://github.com/connected-intelligent-systems/foresight-next-ai-services)
+with `./build-images.sh`. Load it into your cluster nodes or use `--registry`
+and pass the generated values. From the charts repository root run
+
+```sh
+helm upgrade --install load-forecasting ./charts/load-forecasting \
+  -f ../foresight-next-ai-services/.generated/load-forecasting.yaml
 ```
+
+An image digest takes precedence over the tag. See the [MIT license](LICENSE).
+
+## Source Code
+
+* <https://github.com/connected-intelligent-systems/foresight-next-ai-services>
 
 ## Values
 
@@ -18,9 +29,10 @@ helm install my-release foresight-next-ai-charts/load-forecasting
 | autoscaling.minReplicas | int | `1` |  |
 | autoscaling.targetCPUUtilizationPercentage | int | `80` |  |
 | fullnameOverride | string | `""` |  |
+| image.digest | string | `""` | Optional sha256 digest from build-images.sh. Takes precedence over the tag. |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
-| image.repository | string | `"ghcr.io/connected-intelligent-systems/foresight-next-ai-services/load-forecasting"` |  |
-| image.tag | string | `""` |  |
+| image.repository | string | `"localhost/foresight-next-ai-services/load-forecasting"` |  |
+| image.tag | string | `""` | Defaults to the chart appVersion. |
 | imagePullSecrets | list | `[]` |  |
 | ingress.annotations | object | `{}` |  |
 | ingress.className | string | `""` |  |
