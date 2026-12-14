@@ -2,6 +2,18 @@ apiVersion: v1
 entries:
   aggregator:
   - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-14T10:23:16.973021716Z"
+    description: ForeSightNEXT aggregator for Kubernetes
+    digest: 9a9fae4c3737124019adac4d89a59b8d825ccdc46b4ec8a7c96353123fe83f25
+    name: aggregator
+    sources:
+    - https://github.com/connected-intelligent-systems/foresight-next-ai-tools
+    type: application
+    urls:
+    - https://github.com/connected-intelligent-systems/foresight-next-ai-charts/releases/download/aggregator-0.2.0/aggregator-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
     appVersion: v0.0.2
     created: "2024-11-04T12:14:52.255620125Z"
     description: A Helm chart for Kubernetes
@@ -22,6 +34,18 @@ entries:
     - https://github.com/connected-intelligent-systems/foresight-next-ai-charts/releases/download/aggregator-0.1.0/aggregator-0.1.0.tgz
     version: 0.1.0
   dispatcher:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-12-14T10:23:17.235608377Z"
+    description: ForeSightNEXT dispatcher for Kubernetes
+    digest: 6ce2934292c183e010319009bc06d085c34cac4048407e4cc08be372803df6ec
+    name: dispatcher
+    sources:
+    - https://github.com/connected-intelligent-systems/foresight-next-ai-tools
+    type: application
+    urls:
+    - https://github.com/connected-intelligent-systems/foresight-next-ai-charts/releases/download/dispatcher-0.2.0/dispatcher-0.2.0.tgz
+    version: 0.2.0
   - apiVersion: v2
     appVersion: v0.0.2
     created: "2024-11-04T14:20:48.107754331Z"
@@ -44,6 +68,18 @@ entries:
     version: 0.1.0
   load-forecasting:
   - apiVersion: v2
+    appVersion: 0.3.0
+    created: "2026-12-14T10:23:17.495851617Z"
+    description: A Helm chart for the load-forecasting service
+    digest: 9eeff1dcc617f797d61450d376f85576240604347f51a6a87716161a9de1dc19
+    name: load-forecasting
+    sources:
+    - https://github.com/connected-intelligent-systems/foresight-next-ai-services
+    type: application
+    urls:
+    - https://github.com/connected-intelligent-systems/foresight-next-ai-charts/releases/download/load-forecasting-0.2.0/load-forecasting-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
     appVersion: v0.1.0
     created: "2024-06-08T17:39:08.730235752Z"
     description: A Helm chart for the load-forecastin service
@@ -54,6 +90,18 @@ entries:
     - https://github.com/connected-intelligent-systems/foresight-next-ai-charts/releases/download/load-forecasting-0.1.0/load-forecasting-0.1.0.tgz
     version: 0.1.0
   nilm:
+  - apiVersion: v2
+    appVersion: 0.3.0
+    created: "2026-12-14T10:23:17.747822468Z"
+    description: A Helm chart for Kubernetes deployment of the NILM service
+    digest: 4b119b3828e917d0858dd4780766c1b6d9ffa1391416492196642d0492b6e947
+    name: nilm
+    sources:
+    - https://github.com/connected-intelligent-systems/foresight-next-ai-services
+    type: application
+    urls:
+    - https://github.com/connected-intelligent-systems/foresight-next-ai-charts/releases/download/nilm-0.2.0/nilm-0.2.0.tgz
+    version: 0.2.0
   - apiVersion: v2
     appVersion: v0.1.0
     created: "2024-06-08T17:39:08.836193981Z"
@@ -66,6 +114,18 @@ entries:
     version: 0.1.0
   wakeup-detection:
   - apiVersion: v2
+    appVersion: 0.3.0
+    created: "2026-12-14T10:23:17.963488824Z"
+    description: A Helm chart for Kubernetes deployment of the wakeup detection service
+    digest: c1c75c1fdfbca1652d3a22c46b49f44b6ce5c40b914e92fefe1907a0158070ba
+    name: wakeup-detection
+    sources:
+    - https://github.com/connected-intelligent-systems/foresight-next-ai-services
+    type: application
+    urls:
+    - https://github.com/connected-intelligent-systems/foresight-next-ai-charts/releases/download/wakeup-detection-0.2.0/wakeup-detection-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
     appVersion: v0.1.0
     created: "2024-06-08T17:39:08.931757435Z"
     description: A Helm chart for Kubernetes deployment of the wakeup detection service
@@ -75,4 +135,4 @@ entries:
     urls:
     - https://github.com/connected-intelligent-systems/foresight-next-ai-charts/releases/download/wakeup-detection-0.1.0/wakeup-detection-0.1.0.tgz
     version: 0.1.0
-generated: "2024-11-04T14:20:48.107766163Z"
+generated: "2026-12-14T10:23:17.963507953Z"
