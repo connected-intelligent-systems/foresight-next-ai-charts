@@ -5,10 +5,12 @@
 replicaCount: 1
 
 image:
-  repository: ghcr.io/connected-intelligent-systems/foresight-next-ai-tools/dispatcher
+  repository: localhost/foresight-next-ai-tools/dispatcher
   pullPolicy: IfNotPresent
-  # Overrides the image tag whose default is the chart appVersion.
+  # -- Defaults to the chart appVersion.
   tag: ""
+  # -- Optional sha256 digest from build-images.sh. Takes precedence over the tag.
+  digest: ""
 
 imagePullSecrets: []
 nameOverride: ""
@@ -63,13 +65,13 @@ affinity: {}
 
 kafka:
   broker_address: "localhost:9094"
-  consumer_group: "aggregatgor"
+  consumer_group: "dispatcher"
   auto_offset_reset: "earliest"
   input_topic_name: "aggregated-power-data"
-  
-mqtt: 
+
+mqtt:
   host: "localhost"
   port: 1883
-  username: "admin"
+  username: ""
   password: ""
   enable_tls: false

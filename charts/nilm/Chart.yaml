@@ -2,5 +2,7 @@ apiVersion: v2
 name: nilm
 description: A Helm chart for Kubernetes deployment of the NILM service
 type: application
-version: 0.1.0
-appVersion: "v0.1.0"
+version: 0.2.0
+appVersion: "0.3.0"
+sources:
+  - https://github.com/connected-intelligent-systems/foresight-next-ai-services

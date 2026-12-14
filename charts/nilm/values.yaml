@@ -5,10 +5,12 @@
 replicaCount: 1
 
 image:
-  repository: ghcr.io/connected-intelligent-systems/foresight-next-ai-services/nilm
+  repository: localhost/foresight-next-ai-services/nilm
   pullPolicy: IfNotPresent
-  # Overrides the image tag whose default is the chart appVersion.
+  # -- Defaults to the chart appVersion.
   tag: ""
+  # -- Optional sha256 digest from build-images.sh. Takes precedence over the tag.
+  digest: ""
 
 imagePullSecrets: []
 nameOverride: ""
@@ -81,7 +83,7 @@ tolerations: []
 
 affinity: {}
 
-# -- Sets the appliance type for the NILM service. One of: "dishwasher", "fridge_freeze", "washing_machine", "kettle", "microwave", "tv"
+# -- Sets the appliance type for the NILM service. One of: "dishwasher", "fridge-freezer", "washing-machine", "kettle", "microwave", "tv"
 appliance: "dishwasher"
 
 # -- Set the household of the pretrained NILM model. One of: "5", "9"

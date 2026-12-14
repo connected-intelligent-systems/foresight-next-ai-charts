@@ -5,10 +5,12 @@
 replicaCount: 1
 
 image:
-  repository: ghcr.io/connected-intelligent-systems/foresight-next-ai-services/load-forecasting
+  repository: localhost/foresight-next-ai-services/load-forecasting
   pullPolicy: IfNotPresent
-  # Overrides the image tag whose default is the chart appVersion.
+  # -- Defaults to the chart appVersion.
   tag: ""
+  # -- Optional sha256 digest from build-images.sh. Takes precedence over the tag.
+  digest: ""
 
 imagePullSecrets: []
 nameOverride: ""

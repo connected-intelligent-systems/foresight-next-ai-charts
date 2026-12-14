@@ -1,4 +1,4 @@
-# Wakeup Detection Service
+# ForeSightNEXT wakeup-detection
 
 {{ template "chart.deprecationWarning" . }}
 
@@ -6,13 +6,16 @@
 
 ## Install
 
-```console
-helm install my-release foresight-next-ai-charts/wakeup-detection
+Build the image from [foresight-next-ai-services](https://github.com/connected-intelligent-systems/foresight-next-ai-services)
+with `./build-images.sh`. Load it into your cluster nodes or use `--registry`
+and pass the generated values. From the charts repository root run
+
+```sh
+helm upgrade --install wakeup-detection ./charts/wakeup-detection \
+  -f ../foresight-next-ai-services/.generated/wakeup-detection.yaml
 ```
 
-{{ template "chart.homepageLine" . }}
-
-{{ template "chart.maintainersSection" . }}
+An image digest takes precedence over the tag. See the [MIT license](LICENSE).
 
 {{ template "chart.sourcesSection" . }}
 
