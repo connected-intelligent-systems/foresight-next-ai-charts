@@ -10,14 +10,37 @@ Version **0.2.0** deploys the self-built ForeSightNEXT images.
 | [NILM](charts/nilm/README.md) | AI Services | `0.3.0` |
 | [Wakeup detection](charts/wakeup-detection/README.md) | AI Services | `0.3.0` |
 
+## Build the images
+
+Each image source repository has its own `build-images.sh` at the repository
+root. Check out the source repositories you need alongside `foresight-next-ai-charts`.
+
+- [foresight-next-ai-services/build-images.sh](https://github.com/connected-intelligent-systems/foresight-next-ai-services/blob/5942f3bd4f3a486bfca14071500467729940faa1/build-images.sh) builds load forecasting, NILM and wakeup detection (0.3.0).
+- [foresight-next-ai-tools/build-images.sh](https://github.com/connected-intelligent-systems/foresight-next-ai-tools/blob/8c1492870c38b50a3594be2cf992a57b61875c5b/build-images.sh) builds the aggregator, dispatcher and demo test producer (0.1.0).
+
+From the root of `foresight-next-ai-charts`, run the relevant commands with
+Docker and Buildx installed.
+
+```sh
+../foresight-next-ai-services/build-images.sh
+../foresight-next-ai-tools/build-images.sh
+```
+
+Each script writes the Helm values files to `.generated/` in its own source
+repository. For example, the Services build creates
+`../foresight-next-ai-services/.generated/nilm.yaml`.
+
+By default the scripts load images into local Docker. Import the exact
+`localhost/…` tags into every relevant Kubernetes node's container runtime.
+To push images to your registry instead, install `jq`, authenticate and append
+`--registry registry.example.org/foresight` to each build command, replacing
+the example destination with your own.
+
 ## Install from a checkout
 
-Install Helm and configure access to your Kubernetes cluster. These examples
-assume sibling checkouts. In each source repository, run `./build-images.sh`
-for local use or `./build-images.sh --registry registry.example.org/foresight`
-to publish to your registry. For local builds, import the exact `localhost/…`
-tags into every relevant node's container runtime. The default pull policy is
-`IfNotPresent`. For private registries configure `imagePullSecrets`.
+Install Helm and configure access to your Kubernetes cluster. The default
+pull policy is `IfNotPresent`. For private registries configure `imagePullSecrets`.
+Run the following commands from the same `foresight-next-ai-charts` directory.
 
 ```sh
 services=../foresight-next-ai-services/.generated
